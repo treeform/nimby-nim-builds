@@ -6,7 +6,7 @@ on:
       nim_version:
         description: 'Nim version to build (e.g., 2.2.6)'
         required: false
-        default: '2.2.6'
+        default: '2.2.12'
 
 jobs:
   build:
@@ -24,7 +24,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     container: ${{ matrix.container }}
     env:
-      NIM_VERSION: ${{ github.event.inputs.nim_version || '2.2.6' }}
+      NIM_VERSION: ${{ github.event.inputs.nim_version || '2.2.12' }}
     steps:
       - name: Install build dependencies (Linux container)
         if: matrix.container
