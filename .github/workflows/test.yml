@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       nim_version:
-        description: 'Nim version to test (e.g., 2.2.6)'
+        description: 'Nim version to test (e.g., 2.4.0)'
         required: false
-        default: '2.2.12'
+        default: '2.4.0'
 jobs:
   test:
     strategy:
@@ -30,7 +30,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     container: ${{ matrix.container }}
     env:
-      NIM_VERSION: ${{ github.event.inputs.nim_version || '2.2.12' }}
+      NIM_VERSION: ${{ github.event.inputs.nim_version || '2.4.0' }}
     steps:
       - uses: actions/checkout@v5
 
