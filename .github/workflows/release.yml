@@ -34,7 +34,7 @@ jobs:
         if: matrix.container
         run: yum install -y git gcc make which tar gzip
 
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v5
 
       - name: Get Nim version from tag
         id: version
@@ -145,7 +145,7 @@ jobs:
           rm -rf ${ARTIFACT_NAME}
 
       - name: Upload artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ steps.meta.outputs.artifact_name }}
           path: dist/${{ steps.meta.outputs.archive_file }}
@@ -155,7 +155,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Download build artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           path: artifacts
 
@@ -166,7 +166,7 @@ jobs:
           ls -lah dist
 
       - name: Create or update GitHub Release
-        uses: softprops/action-gh-release@v1
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ needs.build.outputs.nim_version }}
           name: Nim ${{ needs.build.outputs.nim_version }}
