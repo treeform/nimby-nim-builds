@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       nim_version:
-        description: 'Nim version to build (e.g., 2.4.0)'
+        description: 'Nim version to build (e.g., 2.4.2)'
         required: true
 
 permissions:
@@ -49,7 +49,7 @@ jobs:
 
           # Validate: version must NOT start with 'v'
           if [[ "$NIM_VERSION" == v* ]]; then
-            echo "ERROR: Version must not start with 'v'. Use '2.4.0' not 'v2.4.0'"
+            echo "ERROR: Version must not start with 'v'. Use '2.4.2' not 'v2.4.2'"
             exit 1
           fi
 

@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       nim_version:
-        description: 'Nim version to build (e.g., 2.4.0)'
+        description: 'Nim version to build (e.g., 2.4.2)'
         required: false
-        default: '2.4.0'
+        default: '2.4.2'
 
 jobs:
   build:
@@ -24,7 +24,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     container: ${{ matrix.container }}
     env:
-      NIM_VERSION: ${{ github.event.inputs.nim_version || '2.4.0' }}
+      NIM_VERSION: ${{ github.event.inputs.nim_version || '2.4.2' }}
     steps:
       - name: Install build dependencies (Linux container)
         if: matrix.container
